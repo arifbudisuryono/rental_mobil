@@ -18,7 +18,7 @@
                                 <label>Email</label>
                                 <input type="email" name="email" value="<?= $pengguna['email'];?>" class="form-control" placeholder="Masukkan Email" required>
                                 <label>Password</label>
-                                <input type="text" name="password" value="<?= $pengguna['password'];?>" class="form-control" placeholder="Masukkan Password" required>
+                                <input type="password" name="password" class="form-control" placeholder="Kosongkan kalau tidak diganti">
                             </div>
                             <div class="form-group">
                                 <label>Upload Foto</label>

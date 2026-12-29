@@ -25,33 +25,40 @@ PHP, CodeIgniter 3.1.13, MySQL and Bootstrap.
 
 ## Run it locally
 
-The database file is not in this repository, so you need to create the tables yourself.
-
-1. Install XAMPP or something similar with Apache, PHP and MySQL. I recommend Windows, because some file names in the code don't match in upper and lower case.
+1. Install XAMPP or something similar with Apache, PHP 8.1 or older, and MySQL. Newer PHP versions show warnings that break the pages. I recommend Windows, because some file names in the code don't match in upper and lower case.
 2. Clone the project into your web folder as `CI_rental`:
 
    ```bash
    git clone https://github.com/arifbudisuryono/rental_mobil.git CI_rental
    ```
 
-3. Create a MySQL database named `db_rental` with the tables below.
+3. Create a MySQL database named `db_rental` and import `database/db_rental.sql`. It creates empty tables.
 4. If your setup is different, change the login in `application/config/database.php` and `base_url` in `application/config/config.php`.
-5. Open `http://localhost/CI_rental/customer/dashboard` for the customer side, or `http://localhost/CI_rental/admin` for the admin login.
+5. Create the first admin. Get a password hash with this command, using your own password:
 
-<details>
-<summary>Tables and columns</summary>
+   ```bash
+   php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
+   ```
 
-| Table | Columns |
-| --- | --- |
-| `mobil` (cars) | `id_mobil`, `nama_mobil`, `tahun_mobil`, `kapasitas_mobil`, `harga_mobil`, `warna_mobil`, `bbm_mobil`, `plat_no_mobil`, `ac_mobil`, `media_player_mobil`, `denda_mobil`, `foto_mobil`, `status_mobil`, `created_mobil` |
-| `customer` | `id_customer`, `nama_customer`, `username`, `password`, `email`, `alamat`, `jns_kelamin`, `no_tlp`, `no_ktp`, `foto`, `role_id` |
-| `admin` | `id_admin`, `nama_admin`, `email`, `password`, `foto` |
-| `transaksi` (rentals) | `id_rental`, `id_customer`, `id_mobil`, `tgl_rental`, `tgl_kembali`, `tgl_pengembalian`, `harga_mobil`, `denda_mobil`, `status_rental`, `status_pengembalian`, `status_pembayaran`, `bukti_pembayaran` |
+   Then run this in the database, with your own email and the hash:
 
-The first column of each table is its auto-increment primary key. `tgl_pengembalian` must be text, because it holds `-` until the car comes back.
+   ```sql
+   INSERT INTO admin (nama_admin, email, password) VALUES ('Admin', 'you@example.com', 'the-hash');
+   ```
 
-</details>
+6. Open `http://localhost/CI_rental/customer/dashboard` for the customer side, or `http://localhost/CI_rental/admin` for the admin login.
+
+### Updating an older copy
+
+Passwords are now longer than before. If you already have a database, run this **before** using the new code, or logins can stop working:
+
+```sql
+ALTER TABLE customer MODIFY password VARCHAR(255) NOT NULL;
+ALTER TABLE admin MODIFY password VARCHAR(255) NOT NULL;
+```
+
+Old accounts keep their passwords. Each one switches to the new format the next time its owner logs in.
 
 ## Status
 
-This is a learning project and is not ready for real customers. Before that, it would need stronger password storage, access checks on the admin pages and safer database queries.
+This is a learning project and is not ready for real customers. It still needs protection against forged requests (CSRF) and escaping of text that users type in.

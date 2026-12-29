@@ -1,6 +1,6 @@
 <?php
 
-class Mobil extends CI_Controller {
+class Mobil extends Admin_Controller {
 
     public function __construct() {
         parent::__construct();

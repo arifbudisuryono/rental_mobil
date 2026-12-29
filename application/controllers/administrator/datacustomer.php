@@ -1,6 +1,6 @@
 <?php 
 
-class Datacustomer extends CI_Controller {
+class Datacustomer extends Admin_Controller {
 
     public function __construct() {
         parent::__construct();
@@ -38,7 +38,7 @@ class Datacustomer extends CI_Controller {
         $data = array(
             'nama_customer' => $this->input->post('nama_customer'),
             'username'      => $this->input->post('username'),
-            'password'   => md5($this->input->post('password')),
+            'password'   => password_hash($this->input->post('password'), PASSWORD_DEFAULT),
             'email'      => $this->input->post('email'),
             'alamat'      => $this->input->post('alamat'),
             'jns_kelamin'      => $this->input->post('jns_kelamin'),
@@ -77,7 +77,6 @@ class Datacustomer extends CI_Controller {
             $data = array(
                 'nama_customer' => $this->input->post('nama_customer'),
                 'username'      => $this->input->post('username'),
-                'password'      => $this->input->post('password'),
                 'email'         => $this->input->post('email'),
                 'alamat'        => $this->input->post('alamat'),
                 'jns_kelamin'   => $this->input->post('jns_kelamin'),
@@ -85,6 +84,9 @@ class Datacustomer extends CI_Controller {
                 'no_ktp'        => $this->input->post('no_ktp'),
                 'foto'          => $image
             );
+            if ($this->input->post('password')) {
+                $data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
+            }
             $id = $this->db->get_where('customer',['id_customer' => $id_customer])->row();
             $update = $this->Datacustomer_model->update($id_customer, $data);
             if ($update = true) {
@@ -97,12 +99,14 @@ class Datacustomer extends CI_Controller {
                 'nama_customer' => $this->input->post('nama_customer'),
                 'username'      => $this->input->post('username'),
                 'email'      => $this->input->post('email'),
-                'password'      => $this->input->post('password'),
                 'alamat'        => $this->input->post('alamat'),
                 'jns_kelamin'   => $this->input->post('jns_kelamin'),
                 'no_tlp'        => $this->input->post('no_tlp'),
                 'no_ktp'        => $this->input->post('no_ktp'),
             );
+            if ($this->input->post('password')) {
+                $data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
+            }
 
             $update = $this->Datacustomer_model->update($id_customer, $data);
             if ($update = true) {

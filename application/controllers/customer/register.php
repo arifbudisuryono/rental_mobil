@@ -20,7 +20,7 @@ class Register extends CI_Controller {
         $data = array(
             'nama_customer' => $this->input->post('nama_customer'),
             'username'      => $this->input->post('username'),
-            'password'      => md5($this->input->post('password')),
+            'password'      => password_hash($this->input->post('password'), PASSWORD_DEFAULT),
             'email'         => $this->input->post('email'),
             'alamat'        => $this->input->post('alamat'),
             'jns_kelamin'   => $this->input->post('jns_kelamin'),
