@@ -1,6 +1,6 @@
 <?php
 
-class Pengguna extends CI_Controller {
+class Pengguna extends Admin_Controller {
 
     public function __construct() {
         parent::__construct();
@@ -31,7 +31,7 @@ class Pengguna extends CI_Controller {
         $data = array(
             'nama_admin' => $this->input->post('nama_admin'),
             'email'      => $this->input->post('email'),
-            'password'   => md5($this->input->post('password')),
+            'password'   => password_hash($this->input->post('password'), PASSWORD_DEFAULT),
             'foto'       => $file_name['file_name'] 
         );
 
@@ -67,6 +67,9 @@ class Pengguna extends CI_Controller {
                 'email'      => $this->input->post('email'),
                 'foto'       => $image
             );
+            if ($this->input->post('password')) {
+                $data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
+            }
             $id = $this->db->get_where('admin',['id_admin' => $id_admin])->row();
             $update = $this->Pengguna_model->update($id_admin, $data);
             if ($update = true) {
@@ -79,6 +82,9 @@ class Pengguna extends CI_Controller {
                 'nama_admin' => $this->input->post('nama_admin'),
                 'email'      => $this->input->post('email'),
             );
+            if ($this->input->post('password')) {
+                $data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
+            }
 
             $update = $this->Pengguna_model->update($id_admin, $data);
             if ($update = true) {

@@ -92,7 +92,7 @@
                     <div class="float-right">
                     <?php if ($this->session->userdata('nama_admin')) {?>
                         Welcome <?php echo $this->session->userdata('nama_admin') ?>
-                        <a href="<?php echo base_url('admin') ?>" class="btn btn-danger">
+                        <a href="<?php echo base_url('admin/logout') ?>" class="btn btn-danger">
                         <i class="fa fa-sign-out"></i>Logout</a>
                         <?php } else { ?>
                         <a href="<?php echo base_url('admin') ?>" class="btn btn-success"><i class="fa fa-sign-in">

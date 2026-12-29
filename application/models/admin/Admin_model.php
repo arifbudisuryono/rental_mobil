@@ -3,27 +3,31 @@
 class Admin_model extends CI_Model {
 
     public function prosesLogin($email,$password) {
-        $pass = md5($password);
-        $this->db->where('email',$email);
-        $this->db->where('password',$pass);
-        $query = $this->db->get('admin');
+        $this->load->helper('password');
+        $query = $this->db->get_where('admin', array('email' => $email));
 
-        if($query->num_rows()>0) {
-            foreach($query->result() as $row) {
-                $sess = array(
-                    'id_admin'      => $row->id_admin,
-                    'nama_admin'    => $row->nama_admin,
-                    'email'         => $row->email,
-                    'password'      => $row->password,
-                    'foto'          => $row->foto,
-                );
-                $this->session->set_userdata($sess);
+        foreach($query->result() as $row) {
+            if (!cek_password($password, $row->password)) {
+                continue;
             }
+            if (password_masih_md5($row->password)) {
+                $this->db->update('admin',
+                    array('password' => password_hash($password, PASSWORD_DEFAULT)),
+                    array('id_admin' => $row->id_admin));
+            }
+            $sess = array(
+                'id_admin'      => $row->id_admin,
+                'nama_admin'    => $row->nama_admin,
+                'email'         => $row->email,
+                'foto'          => $row->foto,
+            );
+            $this->session->sess_regenerate(TRUE);
+            $this->session->set_userdata($sess);
             redirect('administrator/Dashboard');
-        }else{
-            $this->session->set_flashdata('info', 'Silahkan periksa kembali email dan password anda');
-            redirect('Admin');
         }
+
+        $this->session->set_flashdata('info', 'Silahkan periksa kembali email dan password anda');
+        redirect('Admin');
     }
 
 }

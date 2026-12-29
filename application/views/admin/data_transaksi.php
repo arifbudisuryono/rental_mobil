@@ -32,7 +32,7 @@
                 <td>Rp. <?= number_format($tr->harga_mobil,0,'.','.');?></td>
                 <td>Rp. <?= number_format($tr->denda_mobil,0,'.','.');?></td>
                 <td><?php
-                    if($tr->tgl_pengembalian == "0000-00-00") {
+                    if(in_array($tr->tgl_pengembalian, array(NULL, "", "-", "0000-00-00"), true)) {
                         echo "-";
                     }else {
                         echo date('d/m/Y', strtotime($tr->tgl_pengembalian));
@@ -71,7 +71,7 @@
                 </td>
                 <td>
                     <?php
-                        if($tr->status_mobil == "1"){
+                        if($tr->status_mobil == "1" || ($tr->status_rental == "Selesai" && $tr->status_pengembalian == "Kembali")){
                             echo "-";
                         } else { ?>
                     <div class="row">

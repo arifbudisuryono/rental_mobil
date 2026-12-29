@@ -18,7 +18,7 @@
                                 <label>Email</label>
                                 <input type="email" name="email" value="<?= $datacustomer['email'];?>" class="form-control" placeholder="Masukkan Email" required>
                                 <label>Password</label>
-                                <input type="password" name="password" value="<?= $datacustomer['password'];?>" class="form-control" placeholder="Masukkan Password" required>
+                                <input type="password" name="password" class="form-control" placeholder="Kosongkan kalau tidak diganti">
                                 <label>Username</label>
                                 <input type="text" name="username" value="<?= $datacustomer['username'];?>" class="form-control" placeholder="Masukkan Username" required>
                                 <label>Alamat</label>
